@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -13,12 +15,11 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <BorderPane layoutX="-7.0" prefHeight="606.0" prefWidth="813.0">
          <left>
-            <ListView maxHeight="-Infinity" minHeight="100.0" minWidth="-Infinity" prefHeight="440.0" prefWidth="180.0" BorderPane.alignment="CENTER_LEFT">
+            <ListView fx:id="ListaFigura" maxHeight="-Infinity" minHeight="100.0" minWidth="-Infinity" prefHeight="440.0" prefWidth="171.0" BorderPane.alignment="CENTER_LEFT">
                <BorderPane.margin>
                   <Insets left="20.0" />
                </BorderPane.margin>
@@ -106,6 +107,85 @@
                </children>
             </VBox>
          </top>
+         <right>
+            <VBox maxHeight="-Infinity" minHeight="100.0" minWidth="-Infinity" prefHeight="440.0" prefWidth="171.0" BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets right="20.0" />
+               </BorderPane.margin>
+               <children>
+                  <Label text="Trenutna karta" textFill="#2c12a1">
+                     <VBox.margin>
+                        <Insets left="40.0" top="6.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <ImageView fx:id="slikaKarte" fitHeight="200.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
+                     <VBox.margin>
+                        <Insets left="5.0" right="5.0" />
+                     </VBox.margin>
+                  </ImageView>
+                  <Label minHeight="10.0" minWidth="100.0" prefHeight="18.0" prefWidth="140.0" text="Vrijeme trajanja igre:" textAlignment="CENTER" textFill="#2c12a1">
+                     <VBox.margin>
+                        <Insets left="15.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="vrijemeTrajanjaIgre" textFill="#2c12a1">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="85.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button fx:id="pregledTxtFajlova" contentDisplay="CENTER" mnemonicParsing="false" onAction="#pregledTxtFajlovaClick" prefHeight="63.0" prefWidth="134.0" text="Pregled .txt fajlova " textAlignment="CENTER" textFill="#2c12a1" textOverrun="LEADING_WORD_ELLIPSIS">
+                     <VBox.margin>
+                        <Insets left="20.0" top="90.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+         </right>
+         <center>
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="440.0" prefWidth="400.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Region prefHeight="516.0" prefWidth="400.0" />
+                  <VBox prefHeight="360.0" prefWidth="400.0">
+                     <children>
+                        <Label alignment="CENTER" contentDisplay="CENTER" text="Opis Znacenja Karte">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="134.0" right="134.0" />
+                           </padding>
+                        </Label>
+                        <TextArea fx:id="opisZnacenjaKarte" editable="false" maxHeight="-Infinity" maxWidth="-Infinity" mouseTransparent="true" nodeOrientation="LEFT_TO_RIGHT" prefHeight="175.0" prefWidth="400.0" wrapText="true">
+                           <VBox.margin>
+                              <Insets bottom="1.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                        </TextArea>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </center>
       </BorderPane>
    </children>
 </AnchorPane>
