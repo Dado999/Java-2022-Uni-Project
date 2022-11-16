@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.unibl.etf.pj2.javaproject2022.PocetnaController">
    <children>
       <BorderPane layoutX="-7.0" prefHeight="606.0" prefWidth="813.0">
          <left>
@@ -54,7 +54,7 @@
                               <Font name="Comic Sans MS Bold" size="22.0" />
                            </font>
                         </Text>
-                        <Button fx:id="PokreniZaustaviButton" mnemonicParsing="false" onAction="#PokreniZaustaviButtonClick" prefHeight="56.0" prefWidth="143.0" text="Pokreni/Zaustavi" textAlignment="CENTER" textFill="#2c12a1">
+                        <Button fx:id="PlayButton" mnemonicParsing="false" onAction="#PlayButtonClick" prefHeight="56.0" prefWidth="143.0" text="Zaustavi" textAlignment="CENTER" textFill="#2c12a1">
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font>
@@ -156,9 +156,15 @@
          <center>
             <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="440.0" prefWidth="400.0" BorderPane.alignment="CENTER">
                <children>
-                  <Region prefHeight="516.0" prefWidth="400.0" />
-                  <VBox prefHeight="360.0" prefWidth="400.0">
+                  <VBox prefHeight="443.0" prefWidth="400.0">
                      <children>
+                        <HBox fx:id="matrica" prefHeight="0.0" prefWidth="400.0">
+                           <children>
+                              <Region minHeight="300.0" prefHeight="300.0" prefWidth="200.0" />
+                              <Region minHeight="300.0" prefHeight="300.0" prefWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <Region prefHeight="12.0" prefWidth="400.0" />
                         <Label alignment="CENTER" contentDisplay="CENTER" text="Opis Znacenja Karte">
                            <font>
                               <Font name="System Bold" size="14.0" />
@@ -170,7 +176,7 @@
                               <Insets left="134.0" right="134.0" />
                            </padding>
                         </Label>
-                        <TextArea fx:id="opisZnacenjaKarte" editable="false" maxHeight="-Infinity" maxWidth="-Infinity" mouseTransparent="true" nodeOrientation="LEFT_TO_RIGHT" prefHeight="175.0" prefWidth="400.0" wrapText="true">
+                        <TextArea fx:id="opisZnacenjaKarte" editable="false" maxHeight="-Infinity" maxWidth="-Infinity" mouseTransparent="true" nodeOrientation="LEFT_TO_RIGHT" prefHeight="97.0" prefWidth="400.0" wrapText="true">
                            <VBox.margin>
                               <Insets bottom="1.0" />
                            </VBox.margin>
@@ -187,5 +193,6 @@
             </VBox>
          </center>
       </BorderPane>
+      <HBox prefHeight="100.0" prefWidth="200.0" />
    </children>
 </AnchorPane>
