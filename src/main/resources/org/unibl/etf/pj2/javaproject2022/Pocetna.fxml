@@ -54,7 +54,7 @@
                               <Font name="Comic Sans MS Bold" size="22.0" />
                            </font>
                         </Text>
-                        <Button fx:id="PlayButton" mnemonicParsing="false" onAction="#PlayButtonClick" prefHeight="56.0" prefWidth="143.0" text="Zaustavi" textAlignment="CENTER" textFill="#2c12a1">
+                        <Button fx:id="PlayButton" mnemonicParsing="false" onAction="#PlayButtonClick" prefHeight="56.0" prefWidth="143.0" text="Pokreni" textAlignment="CENTER" textFill="#2c12a1">
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font>
