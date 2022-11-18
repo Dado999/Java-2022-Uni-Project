@@ -1,0 +1,248 @@
+package org.unibl.etf.pj2.javaproject2022;
+
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
+import org.unibl.etf.pj2.javaproject2022.Igraci.Igrac;
+import org.unibl.etf.pj2.javaproject2022.figure.LebdecaFigura;
+import org.unibl.etf.pj2.javaproject2022.figure.ObicnaFigura;
+import org.unibl.etf.pj2.javaproject2022.figure.SuperBrzaFigura;
+
+import java.util.ArrayList;
+import java.util.Random;
+
+import static java.lang.Thread.sleep;
+
+public class PocetnaController {
+
+    @FXML
+    private ListView<String> ListaFigura;
+
+    @FXML
+    private Button PlayButton;
+
+    @FXML
+    private Label brojOdigranihIgara;
+
+    @FXML
+    private Text igarc1;
+
+    @FXML
+    private Text igrac2;
+
+    @FXML
+    private Text igrac3;
+
+    @FXML
+    private Text igrac4;
+
+    @FXML
+    private TextArea opisZnacenjaKarte;
+
+    @FXML
+    private HBox matrica;
+
+    @FXML
+    private Button pregledTxtFajlova;
+
+    @FXML
+    private ImageView slikaKarte;
+
+    @FXML
+    private Label vrijemeTrajanjaIgre;
+
+    @FXML
+    void PlayButtonClick(ActionEvent event) {
+        String temp = PlayButton.toString();
+        if(temp.contains("Pokreni")) {
+            PlayButton.setText("Zaustavi");
+            startIgre();
+        }
+        else PlayButton.setText("Pokreni");
+    }
+
+    @FXML
+    void pregledTxtFajlovaClick(ActionEvent event) {
+
+    }
+
+    private StackPane[][] fieldMatrix;
+    private int matrixDimension;
+    private int brojIgraca;
+    private ArrayList<String> karteZaIgranje = new ArrayList<String>();
+    private boolean igraZavrsena = false;
+    private boolean igraZapoceta = false;
+    private int tajmerIgreSekunde;
+    private int tajmerIgreMinute;
+    private ArrayList<Igrac> listaIgraca = new ArrayList<Igrac>();
+
+    @FXML
+    public void initialize()
+    {
+        this.matrixDimension = HelloApplication.gameControl.getVelicinaMatriceInt();
+        this.brojIgraca = HelloApplication.gameControl.getBrojIgracaInt();
+        fieldMatrix = new StackPane[matrixDimension][matrixDimension];
+        GridPane gridPane = createGridPane(matrixDimension, fieldMatrix);
+        matrica.getChildren().add(1, gridPane);
+        postaviKarte();
+        postaviIgrace();
+        inicijalizacijaFigura();
+        //slikaKarte.setStyle("-fx-background-color: WHITE");
+        //ArrayList<Label> playerLabels = generateLabels();
+        //playersHBox.getChildren().addAll(playerLabels);
+        //figuresListView.getItems().addAll(Main.gameService.getFigureNames());
+        //numbersPlayedLabel.setText(Util.getNumbersGamePlayed());
+    }
+
+    public static GridPane createGridPane(int matrixDimension, StackPane[][] fieldMatrix) {
+        GridPane gridPane = new GridPane();
+        gridPane.setGridLinesVisible(false);
+        gridPane.setHgap(2);
+        gridPane.setVgap(2);
+        for (int i = 0; i < matrixDimension; i++) {
+            for (int j = 0; j < matrixDimension; j++) {
+                int number = i * matrixDimension + j + 1;
+                StackPane field = new StackPane();
+                field.setStyle("-fx-background-color: WHITE");
+                field.setAlignment(Pos.CENTER);
+                field.setBorder(new Border(new BorderStroke(Color.BLACK, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, new BorderWidths(0.2))));
+                Label labelDown = new Label(Integer.toString(number));
+                labelDown.setAlignment(Pos.CENTER);
+                labelDown.setPrefHeight(300);
+                labelDown.setPrefWidth(200);
+                field.getChildren().addAll(labelDown);
+                gridPane.add(field, j, i);
+                fieldMatrix[i][j] = field;
+            }
+        }
+        return gridPane;
+    }
+    public void postaviIgrace()
+    {
+        switch(brojIgraca)
+        {
+            case 2 :
+                igarc1.setVisible(false);
+                igrac2.setFill(Color.RED);
+                igrac2.setText("Igrac1");
+                listaIgraca.add(new Igrac(igrac2.getText(),Color.RED));
+                igrac3.setFill(Color.GREEN);
+                igrac3.setText("Igrac2");
+                listaIgraca.add(new Igrac(igrac3.getText(),Color.GREEN));
+                igrac4.setVisible(false);
+                break;
+            case 3:
+                igarc1.setFill(Color.BLUE);
+                listaIgraca.add(new Igrac(igarc1.getText(),Color.BLUE));
+                igrac2.setFill(Color.RED);
+                listaIgraca.add(new Igrac(igrac2.getText(),Color.RED));
+                igrac3.setFill(Color.GREEN);
+                listaIgraca.add(new Igrac(igrac3.getText(),Color.GREEN));
+                igrac4.setVisible(false);
+                break;
+            case 4:
+                igarc1.setFill(Color.BLUE);
+                listaIgraca.add(new Igrac(igarc1.getText(),Color.BLUE));
+                igrac2.setFill(Color.RED);
+                listaIgraca.add(new Igrac(igrac2.getText(),Color.RED));
+                igrac3.setFill(Color.GREEN);
+                listaIgraca.add(new Igrac(igrac3.getText(),Color.GREEN));
+                igrac4.setFill(Color.YELLOW);
+                listaIgraca.add(new Igrac(igrac4.getText(),Color.YELLOW));
+                break;
+        }
+    }
+    public void postaviKarte()
+    {
+        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\2.png");
+        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\3.png");
+        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\4.png");
+        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\5.png");
+        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\joker.png");
+    }
+    public String randomKarta()
+    {
+        return karteZaIgranje.get(new Random().nextInt(0,4));
+    }
+    public void startIgre()
+    {
+        if(!igraZapoceta) {
+            slikaKarte.setImage(new Image(randomKarta()));
+            igraZapoceta = true;
+        }
+        Thread timer = new Thread(() -> {
+            int vrijemeTrajanjaIgreSekunde = 0;
+            int vrijemeTrajanjaIgreMinute = 0;
+            if(tajmerIgreSekunde>0)
+                vrijemeTrajanjaIgreSekunde=tajmerIgreSekunde;
+            else
+                vrijemeTrajanjaIgreSekunde=0;
+            if(tajmerIgreMinute>0)
+                vrijemeTrajanjaIgreMinute=tajmerIgreMinute;
+            else
+                vrijemeTrajanjaIgreMinute=0;
+            while (!igraZavrsena) {
+                if (!PlayButton.getText().contains("Pokreni")) {
+                    String timerString = String.format("%d m %d s", vrijemeTrajanjaIgreMinute,vrijemeTrajanjaIgreSekunde);
+                    if(vrijemeTrajanjaIgreSekunde>59)
+                    {
+                       vrijemeTrajanjaIgreMinute++;
+                       vrijemeTrajanjaIgreSekunde=vrijemeTrajanjaIgreSekunde%60;
+                    }
+                    Platform.runLater(() -> vrijemeTrajanjaIgre.setText(timerString));
+                    try {
+                        sleep(1000);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    vrijemeTrajanjaIgreSekunde++;
+                    this.tajmerIgreSekunde = vrijemeTrajanjaIgreSekunde;
+                    this.tajmerIgreMinute = vrijemeTrajanjaIgreMinute;
+                }
+            }
+        });
+        timer.start();
+    }
+    public void inicijalizacijaFigura() {
+        Random rand = new Random();
+        for (int i = 0; i < brojIgraca; i++)
+            for (int j = 0; j < 4; j++) {
+                int randomNumber = rand.nextInt(0, 2);
+                switch (randomNumber) {
+                    case 0:
+                        Color temp = listaIgraca.get(i).getBojaIgraca();
+                        ObicnaFigura obicnaFigura = new ObicnaFigura(temp);
+                        listaIgraca.get(i).getListaFigura().add(obicnaFigura);
+                        break;
+                    case 1:
+                        Color temp1 = listaIgraca.get(i).getBojaIgraca();
+                        LebdecaFigura lebdecaFigura = new LebdecaFigura(temp1);
+                        listaIgraca.get(i).getListaFigura().add(lebdecaFigura);
+                        break;
+                    case 2:
+                        Color temp2 = listaIgraca.get(i).getBojaIgraca();
+                        SuperBrzaFigura superBrzaFigura = new SuperBrzaFigura(temp2);
+                        listaIgraca.get(i).getListaFigura().add(superBrzaFigura);
+                        break;
+                }
+            }
+        postaviListuFigura();
+    }
+    public void postaviListuFigura()
+    {
+        for (Igrac temp : listaIgraca) {
+            for(int i = 0; i < temp.getListaFigura().size(); i++)
+            ListaFigura.getItems().add(temp.getListaFigura().get(i).getIme());
+        }
+    }
+}

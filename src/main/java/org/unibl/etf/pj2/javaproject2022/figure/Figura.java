@@ -1,0 +1,67 @@
+package org.unibl.etf.pj2.javaproject2022.figure;
+
+import javafx.scene.paint.Color;
+
+public abstract class Figura {
+
+    private String ime;
+    private Color boja;
+    private static int brojFigure=0;
+    private int brojDijamanata = 0;
+    private boolean propala = false;
+    private boolean zavrsilaIgru = false;
+
+    public Figura(Color boja)
+    {
+        this.boja = boja;
+        this.ime = "Figura " + ++brojFigure;
+    }
+
+    public String getIme() {
+        return ime;
+    }
+
+    public Color getBoja() {
+        return boja;
+    }
+
+    public int getBrojFigure() {
+        return brojFigure;
+    }
+
+    public int getBrojDijamanata() {
+        return brojDijamanata;
+    }
+
+    public boolean isPropala() {
+        return propala;
+    }
+
+    public boolean isZavrsilaIgru() {
+        return zavrsilaIgru;
+    }
+
+    public void setIme(String ime) {
+        this.ime = ime;
+    }
+
+    public void setBoja(Color boja) {
+        this.boja = boja;
+    }
+
+    public void setBrojFigure(int brojFigure) {
+        this.brojFigure = brojFigure;
+    }
+
+    public void setBrojDijamanata(int brojDijamanata) {
+        this.brojDijamanata = brojDijamanata;
+    }
+
+    public void setPropala(boolean propala) {
+        this.propala = propala;
+    }
+
+    public void setZavrsilaIgru(boolean zavrsilaIgru) {
+        this.zavrsilaIgru = zavrsilaIgru;
+    }
+}

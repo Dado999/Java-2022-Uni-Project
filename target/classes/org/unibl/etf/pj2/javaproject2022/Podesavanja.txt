@@ -1,0 +1,2 @@
+broj_igraca = 2
+velicina_matrice = 8
