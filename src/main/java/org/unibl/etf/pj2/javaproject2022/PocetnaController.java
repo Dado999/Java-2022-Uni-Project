@@ -4,10 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -101,11 +98,6 @@ public class PocetnaController {
         postaviKarte();
         postaviIgrace();
         inicijalizacijaFigura();
-        //slikaKarte.setStyle("-fx-background-color: WHITE");
-        //ArrayList<Label> playerLabels = generateLabels();
-        //playersHBox.getChildren().addAll(playerLabels);
-        //figuresListView.getItems().addAll(Main.gameService.getFigureNames());
-        //numbersPlayedLabel.setText(Util.getNumbersGamePlayed());
     }
 
     public static GridPane createGridPane(int matrixDimension, StackPane[][] fieldMatrix) {
@@ -168,11 +160,11 @@ public class PocetnaController {
     }
     public void postaviKarte()
     {
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\2.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\3.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\4.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\5.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\joker.png");
+        karteZaIgranje.add("C:\\Users\\Lenovo-Gamer\\Desktop\\ProjekatIzJave2022\\src\\main\\resources\\karte\\2.png");
+        karteZaIgranje.add("C:\\Users\\Lenovo-Gamer\\Desktop\\ProjekatIzJave2022\\src\\main\\resources\\karte\\3.png");
+        karteZaIgranje.add("C:\\Users\\Lenovo-Gamer\\Desktop\\ProjekatIzJave2022\\src\\main\\resources\\karte\\4.png");
+        karteZaIgranje.add("C:\\Users\\Lenovo-Gamer\\Desktop\\ProjekatIzJave2022\\src\\main\\resources\\karte\\5.png");
+        karteZaIgranje.add("C:\\Users\\Lenovo-Gamer\\Desktop\\ProjekatIzJave2022\\src\\main\\resources\\karte\\joker.png");
     }
     public String randomKarta()
     {
@@ -220,25 +212,41 @@ public class PocetnaController {
             Integer poljeFigure=0;
            Random random = new Random();
            while(!igraZavrsena) {
+               if(brojIgraca==0){
+                   igraZavrsena = true;
+                   Alert a = new Alert(Alert.AlertType.CONFIRMATION);
+                   a.show();
+                   continue;
+               }
                int randomNumb = random.nextInt(0, brojIgraca);
                int brojPoljaZaPreci = vrijednostSlike(slikaKarte.getImage().getUrl());
-               if(listaIgraca.get(randomNumb).isPropaoIgrac())
+               if(provjeriIgraca(listaIgraca.get(randomNumb))) {
+                   listaIgraca.remove(listaIgraca.get(randomNumb));
                    continue;
+               }
                else
                {
                    for (Figura figura: listaIgraca.get(randomNumb).getListaFigura()) {
-                       if (figura.isPropala() || figura.getPutanja().isEmpty())
+                       if (figura.isPropala() || figura.getPutanja().isEmpty() || figura.isZavrsilaIgru())
                            continue;
                        else
                        {
+                           brojPoljaZaPreci+=figura.getBrojDijamanata();
                            if(figura.getPredjenaPutanja().size()>0) {
                                int brisiDO = figura.getPutanja().lastIndexOf(figura.getPredjenaPutanja().get(figura.getPredjenaPutanja().size() - 1));
                                for (int i = 0; i <= brisiDO; i++)
                                    figura.getPutanja().remove(0);
                            }
                            for (int i = 0; i < matrixDimension; i++) {
-                               if (poljeFigure >= brojPoljaZaPreci) break;
                                for (Integer j = 0; j < matrixDimension; j++) {
+                                   opisZnacenjaKarte.setText("Na potezu je " +  listaIgraca.get(randomNumb).getImeIgraca() + " sa figurom:" + figura.getIme() + " i krece se " + brojPoljaZaPreci + " polja!");
+                                   if (poljeFigure >= figura.getPutanja().size()) {
+                                       figura.setZavrsilaIgru(true);
+                                       if(provjeriIgraca(listaIgraca.get(randomNumb)))
+                                           brojIgraca--;
+                                       i=10;
+                                       break;
+                                   };
                                    if (poljeFigure >= brojPoljaZaPreci) break;
                                    Integer trenutnoPolje = i * matrixDimension + j + 1;
                                    if (Objects.equals(figura.getPutanja().get(poljeFigure), trenutnoPolje.toString())) {
@@ -257,7 +265,6 @@ public class PocetnaController {
                                }
                            }
                     }
-                       slikaKarte.setImage(new Image(randomKarta()));
                            poljeFigure=0;
                            resetGarid(figura);
                        try {
@@ -351,16 +358,38 @@ public class PocetnaController {
     }
     public void resetGarid(Figura figura)
     {
-        int br = 0;
-        for(int i=0;i<matrixDimension;i++)
-            for(int j = 0; j < matrixDimension; j++)
+        int br = figura.getPredjenaPutanja().size() - vrijednostSlike(slikaKarte.getImage().getUrl());
+        for (int i = 0; i < matrixDimension; i++)
+        {
+            for (int j = 0; j < matrixDimension; j++)
             {
-                if (Integer.parseInt(figura.getPredjenaPutanja().get(br)) == i * matrixDimension + j + 1) {
+                if (Integer.parseInt(figura.getPredjenaPutanja().get(br)) < i * matrixDimension + j + 1)
+                {
+                    i = 0;
+                    j = 0;
+                }
+                if (Integer.parseInt(figura.getPredjenaPutanja().get(br)) == i * matrixDimension + j + 1)
+                {
                     fieldMatrix[i][j].setStyle("-fx-background-color: WHITE");
                     br++;
-                    if(br==figura.getPredjenaPutanja().size()) return;
+                    if (br == figura.getPredjenaPutanja().size())
+                    {
+                        slikaKarte.setImage(new Image(randomKarta()));
+                        return;
+                    }
                 }
             }
+        }
+    }
+    public boolean provjeriIgraca(Igrac igrac)
+    {
+        int br=0;
+        for (Figura figura: igrac.getListaFigura()
+             ) {
+            if (figura.isPropala()==true || figura.isZavrsilaIgru()==true) br++;
+        }
+        if(br==4) return true;
+        else return false;
     }
 
 }

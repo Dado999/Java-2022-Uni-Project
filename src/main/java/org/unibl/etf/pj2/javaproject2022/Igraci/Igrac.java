@@ -33,4 +33,8 @@ public class Igrac {
     public Color getBojaIgraca() {
         return bojaIgraca;
     }
+
+    public String getImeIgraca() {
+        return imeIgraca;
+    }
 }
