@@ -10,7 +10,13 @@ public class Igrac {
     private ArrayList<Figura> listaFigura = new ArrayList<Figura>();
     private String imeIgraca;
     private Color bojaIgraca;
-    public Igrac(String imeIgraca,Color boja)
+    private boolean propaoIgrac = false;
+
+    public boolean isPropaoIgrac() {
+        return propaoIgrac;
+    }
+
+    public Igrac(String imeIgraca, Color boja)
     {
         this.imeIgraca = imeIgraca;
         this.bojaIgraca = boja;

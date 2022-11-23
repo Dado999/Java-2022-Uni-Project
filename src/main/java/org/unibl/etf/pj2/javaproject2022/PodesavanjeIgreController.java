@@ -10,7 +10,7 @@ public class PodesavanjeIgreController {
 
     private int velicinaMatriceInt;
 
-    private String filePath= "C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\org\\unibl\\etf\\pj2\\javaproject2022\\Podesavanja.txt";
+    private String filePath= "src\\main\\resources\\org\\unibl\\etf\\pj2\\javaproject2022\\Podesavanja.txt";
 
     public int getBrojIgracaInt() {
         return brojIgracaInt;

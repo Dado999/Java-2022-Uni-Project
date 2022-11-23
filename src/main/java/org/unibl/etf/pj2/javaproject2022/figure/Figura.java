@@ -2,6 +2,8 @@ package org.unibl.etf.pj2.javaproject2022.figure;
 
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
+
 public abstract class Figura {
 
     private String ime;
@@ -10,6 +12,23 @@ public abstract class Figura {
     private int brojDijamanata = 0;
     private boolean propala = false;
     private boolean zavrsilaIgru = false;
+
+    private ArrayList<String> putanja = new ArrayList<String>();
+    private ArrayList<String> predjenaPutanja = new ArrayList<String>();
+
+    public ArrayList<String> getPredjenaPutanja() {
+        return predjenaPutanja;
+    }
+    public void setPredjenaPutanja(ArrayList<String> predjenaPutanja) {
+        this.predjenaPutanja = predjenaPutanja;
+    }
+    public ArrayList<String> getPutanja() {
+        return putanja;
+    }
+
+    public void setPutanja(ArrayList<String> putanja) {
+        this.putanja = putanja;
+    }
 
     public Figura(Color boja)
     {

@@ -14,11 +14,16 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import org.unibl.etf.pj2.javaproject2022.Igraci.Igrac;
+import org.unibl.etf.pj2.javaproject2022.figure.Figura;
 import org.unibl.etf.pj2.javaproject2022.figure.LebdecaFigura;
 import org.unibl.etf.pj2.javaproject2022.figure.ObicnaFigura;
 import org.unibl.etf.pj2.javaproject2022.figure.SuperBrzaFigura;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Random;
 
 import static java.lang.Thread.sleep;
@@ -77,8 +82,8 @@ public class PocetnaController {
     }
 
     private StackPane[][] fieldMatrix;
-    private int matrixDimension;
-    private int brojIgraca;
+    private Integer matrixDimension;
+    private Integer brojIgraca;
     private ArrayList<String> karteZaIgranje = new ArrayList<String>();
     private boolean igraZavrsena = false;
     private boolean igraZapoceta = false;
@@ -87,8 +92,7 @@ public class PocetnaController {
     private ArrayList<Igrac> listaIgraca = new ArrayList<Igrac>();
 
     @FXML
-    public void initialize()
-    {
+    public void initialize() throws IOException {
         this.matrixDimension = HelloApplication.gameControl.getVelicinaMatriceInt();
         this.brojIgraca = HelloApplication.gameControl.getBrojIgracaInt();
         fieldMatrix = new StackPane[matrixDimension][matrixDimension];
@@ -212,8 +216,63 @@ public class PocetnaController {
             }
         });
         timer.start();
+        Thread playerThread = new Thread( () -> {
+            Integer poljeFigure=0;
+           Random random = new Random();
+           while(!igraZavrsena) {
+               int randomNumb = random.nextInt(0, brojIgraca);
+               int brojPoljaZaPreci = vrijednostSlike(slikaKarte.getImage().getUrl());
+               if(listaIgraca.get(randomNumb).isPropaoIgrac())
+                   continue;
+               else
+               {
+                   for (Figura figura: listaIgraca.get(randomNumb).getListaFigura()) {
+                       if (figura.isPropala() || figura.getPutanja().isEmpty())
+                           continue;
+                       else
+                       {
+                           if(figura.getPredjenaPutanja().size()>0) {
+                               int brisiDO = figura.getPutanja().lastIndexOf(figura.getPredjenaPutanja().get(figura.getPredjenaPutanja().size() - 1));
+                               for (int i = 0; i <= brisiDO; i++)
+                                   figura.getPutanja().remove(0);
+                           }
+                           for (int i = 0; i < matrixDimension; i++) {
+                               if (poljeFigure >= brojPoljaZaPreci) break;
+                               for (Integer j = 0; j < matrixDimension; j++) {
+                                   if (poljeFigure >= brojPoljaZaPreci) break;
+                                   Integer trenutnoPolje = i * matrixDimension + j + 1;
+                                   if (Objects.equals(figura.getPutanja().get(poljeFigure), trenutnoPolje.toString())) {
+                                       fieldMatrix[i][j].setStyle("-fx-background-color: " + bojaFigure(figura));
+                                       figura.getPredjenaPutanja().add(figura.getPutanja().get(poljeFigure));
+                                       poljeFigure++;
+                                       try {
+                                           sleep(1000);
+                                       } catch (InterruptedException e) {
+                                           throw new RuntimeException(e);
+                                       }
+                                   } else if (Integer.parseInt(figura.getPutanja().get(poljeFigure)) < trenutnoPolje) {
+                                       i = 0;
+                                       j = 0;
+                                   }
+                               }
+                           }
+                    }
+                       slikaKarte.setImage(new Image(randomKarta()));
+                           poljeFigure=0;
+                           resetGarid(figura);
+                       try {
+                           sleep(1000);
+                       } catch (InterruptedException e) {
+                           throw new RuntimeException(e);
+                       }
+                       break;
+                   }
+               }
+           }
+        });
+        playerThread.start();
     }
-    public void inicijalizacijaFigura() {
+    public void inicijalizacijaFigura() throws IOException {
         Random rand = new Random();
         for (int i = 0; i < brojIgraca; i++)
             for (int j = 0; j < 4; j++) {
@@ -222,16 +281,22 @@ public class PocetnaController {
                     case 0:
                         Color temp = listaIgraca.get(i).getBojaIgraca();
                         ObicnaFigura obicnaFigura = new ObicnaFigura(temp);
+                        ArrayList<String> tempArray = getPutanju();
+                        obicnaFigura.setPutanja(tempArray);
                         listaIgraca.get(i).getListaFigura().add(obicnaFigura);
                         break;
                     case 1:
                         Color temp1 = listaIgraca.get(i).getBojaIgraca();
                         LebdecaFigura lebdecaFigura = new LebdecaFigura(temp1);
+                        ArrayList<String> tempArray1 = getPutanju();
+                        lebdecaFigura.setPutanja(tempArray1);
                         listaIgraca.get(i).getListaFigura().add(lebdecaFigura);
                         break;
                     case 2:
                         Color temp2 = listaIgraca.get(i).getBojaIgraca();
                         SuperBrzaFigura superBrzaFigura = new SuperBrzaFigura(temp2);
+                        ArrayList<String> tempArray2 = getPutanju();
+                        superBrzaFigura.setPutanja(tempArray2);
                         listaIgraca.get(i).getListaFigura().add(superBrzaFigura);
                         break;
                 }
@@ -245,4 +310,57 @@ public class PocetnaController {
             ListaFigura.getItems().add(temp.getListaFigura().get(i).getIme());
         }
     }
+    public ArrayList<String> getPutanju() throws IOException {
+        String filePath = "src\\main\\resources\\org\\unibl\\etf\\pj2\\javaproject2022\\Podesavanja.txt";
+        BufferedReader br = new BufferedReader(new FileReader(filePath));
+        String line = "";
+        String helper = "Putanja" + matrixDimension.toString();
+        while ((line = br.readLine()) != null) {
+            if (line.contains(helper)) {
+                line = line.substring(9);
+                String[] helpArray = line.split(",");
+                ArrayList<String> helpArrayList = new ArrayList<String>();
+                for (int i = 0; i < helpArray.length; i++)
+                    helpArrayList.add(helpArray[i]);
+                return helpArrayList;
+            }
+        }
+        return null;
+    }
+    public int vrijednostSlike(String slika)
+    {
+        if(slika.contains("1.png"))
+            return 1;
+        else if(slika.contains("2.png"))
+            return 2;
+        else if(slika.contains("3.png"))
+            return 3;
+        else if(slika.contains("4.png"))
+            return 4;
+        else if(slika.contains("5.png"))
+            return 5;
+        else return 0;
+    }
+    public String bojaFigure(Figura a)
+    {
+        String boja = a.getBoja().toString();
+        if (boja.equals("0x0000ffff")) return "BLUE";
+        else if (boja.equals("0x008000ff")) return "GREEN";
+        else if (boja.equals("0xff0000ff")) return "RED";
+        else return "YELLOW";
+    }
+    public void resetGarid(Figura figura)
+    {
+        int br = 0;
+        for(int i=0;i<matrixDimension;i++)
+            for(int j = 0; j < matrixDimension; j++)
+            {
+                if (Integer.parseInt(figura.getPredjenaPutanja().get(br)) == i * matrixDimension + j + 1) {
+                    fieldMatrix[i][j].setStyle("-fx-background-color: WHITE");
+                    br++;
+                    if(br==figura.getPredjenaPutanja().size()) return;
+                }
+            }
+    }
+
 }
