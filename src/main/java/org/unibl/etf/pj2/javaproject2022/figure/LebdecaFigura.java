@@ -6,5 +6,7 @@ public class LebdecaFigura extends Figura{
 
     public LebdecaFigura(Color boja) {
         super(boja);
+        setLetecaFigura(true);
+        setSuperBrzaFigura(false);
     }
 }

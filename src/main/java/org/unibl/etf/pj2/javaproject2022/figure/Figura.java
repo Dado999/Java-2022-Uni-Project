@@ -12,7 +12,20 @@ public abstract class Figura {
     private int brojDijamanata = 0;
     private boolean propala = false;
     private boolean zavrsilaIgru = false;
-
+    private boolean letecaFigura;
+    private boolean superBrzaFigura;
+    public boolean isLetecaFigura() {
+        return letecaFigura;
+    }
+    public boolean isSuperBrzaFigura() {
+        return superBrzaFigura;
+    }
+    public void setLetecaFigura(boolean letecaFigura) {
+        this.letecaFigura = letecaFigura;
+    }
+    public void setSuperBrzaFigura(boolean superBrzaFigura) {
+        this.superBrzaFigura = superBrzaFigura;
+    }
     private ArrayList<String> putanja = new ArrayList<String>();
     private ArrayList<String> predjenaPutanja = new ArrayList<String>();
 
@@ -82,5 +95,12 @@ public abstract class Figura {
 
     public void setZavrsilaIgru(boolean zavrsilaIgru) {
         this.zavrsilaIgru = zavrsilaIgru;
+    }
+
+    public String tipFigure()
+    {
+        if(isSuperBrzaFigura())  return "Superbrza";
+        else if(isLetecaFigura()) return "Lebdeca";
+        else return "Obicna";
     }
 }

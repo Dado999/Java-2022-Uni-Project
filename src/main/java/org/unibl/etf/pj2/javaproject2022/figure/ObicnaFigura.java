@@ -6,5 +6,7 @@ public class ObicnaFigura extends Figura{
 
     public ObicnaFigura(Color boja) {
         super(boja);
+        setSuperBrzaFigura(false);
+        setLetecaFigura(false);
     }
 }
