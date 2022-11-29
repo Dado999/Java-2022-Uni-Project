@@ -37,4 +37,13 @@ public class Igrac {
     public String getImeIgraca() {
         return imeIgraca;
     }
+
+    public Integer brojUspjesnihFigura()
+    {
+        Integer br=0;
+        for (Figura figura: this.getListaFigura()) {
+            if(figura.isZavrsilaIgru()) br++;
+        }
+        return br;
+    }
 }

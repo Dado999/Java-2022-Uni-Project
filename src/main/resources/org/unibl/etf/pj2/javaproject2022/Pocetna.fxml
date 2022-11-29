@@ -19,7 +19,7 @@
    <children>
       <BorderPane layoutX="-7.0" prefHeight="606.0" prefWidth="813.0">
          <left>
-            <ListView fx:id="ListaFigura" maxHeight="-Infinity" minHeight="100.0" minWidth="-Infinity" prefHeight="440.0" prefWidth="171.0" BorderPane.alignment="CENTER_LEFT">
+            <ListView fx:id="ListaFigura" maxHeight="-Infinity" minHeight="100.0" minWidth="-Infinity" onMouseClicked="#kretanjeFigura" prefHeight="440.0" prefWidth="171.0" BorderPane.alignment="CENTER_LEFT">
                <BorderPane.margin>
                   <Insets left="20.0" />
                </BorderPane.margin>

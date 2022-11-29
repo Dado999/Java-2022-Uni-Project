@@ -3,13 +3,20 @@ package org.unibl.etf.pj2.javaproject2022;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.control.*;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import org.unibl.etf.pj2.javaproject2022.Igraci.Igrac;
 import org.unibl.etf.pj2.javaproject2022.figure.Figura;
 import org.unibl.etf.pj2.javaproject2022.figure.LebdecaFigura;
@@ -89,6 +96,7 @@ public class PocetnaController {
     private int tajmerIgreSekunde;
     private int tajmerIgreMinute;
     private ArrayList<Igrac> listaIgraca = new ArrayList<Igrac>();
+    private ArrayList<Igrac> rangLista = new ArrayList<Igrac>();
     private ArrayList<String> poljaSaDijamantima = new ArrayList<String>();
 
     private ArrayList<String> poljaSaRupama = new ArrayList<String>();
@@ -171,7 +179,7 @@ public class PocetnaController {
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\6.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\joker.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\1joker.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d6.png");
+      /*  karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d6.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d16.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d26.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d36.png");
@@ -215,11 +223,11 @@ public class PocetnaController {
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c16.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c26.png");
         karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c36.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c46.png");
+        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c46.png");*/
     }
 
     public String randomKarta() {
-        return karteZaIgranje.get(new Random().nextInt(0, karteZaIgranje.size()-1));
+        return karteZaIgranje.get(new Random().nextInt(0, karteZaIgranje.size() - 1));
     }
 
     public void startIgre() throws IOException {
@@ -267,8 +275,6 @@ public class PocetnaController {
                 if (!PlayButton.getText().contains("Pokreni")) {
                     if (brojIgraca == 0) {
                         igraZavrsena = true;
-                        Alert a = new Alert(Alert.AlertType.CONFIRMATION);
-                        a.show();
                         continue;
                     }
                     int randomNumb = random.nextInt(0, brojIgraca);
@@ -301,9 +307,11 @@ public class PocetnaController {
                                         }
                                         Integer trenutnoPolje = i * matrixDimension + j + 1;
                                         if (poljeFigure >= brojPoljaZaPreci) {
-                                            if(poljaSaRupama.contains(trenutnoPolje.toString()) && !figura.isLetecaFigura()) {
+                                            Integer tempZaRupu = trenutnoPolje-1;
+                                            if (poljaSaRupama.contains(tempZaRupu.toString()) && !figura.isLetecaFigura()) {
                                                 opisZnacenjaKarte.setText(figura.getIme() + " je upala u rupu i propala!");
                                                 figura.setPropala(true);
+                                                brojIgraca--;
                                                 setFifguraList(figura);
                                                 try {
                                                     sleep(1000);
@@ -311,8 +319,8 @@ public class PocetnaController {
                                                     throw new RuntimeException(e);
                                                 }
                                             }
-                                                i=matrixDimension;
-                                                break;
+                                            i = matrixDimension;
+                                            break;
                                         }
                                         if (Objects.equals(figura.getPutanja().get(poljeFigure), trenutnoPolje.toString())) {
                                             if (poljaSaDijamantima.contains(trenutnoPolje.toString())) {
@@ -502,12 +510,12 @@ public class PocetnaController {
     }
 
     public boolean provjeriIgraca(Igrac igrac) {
-        int br = 0;
+        int br=0;
         for (Figura figura : igrac.getListaFigura()
         ) {
-            if (figura.isPropala() == true || figura.isZavrsilaIgru() == true) br++;
+            if (figura.isPropala() == true || figura.isZavrsilaIgru()==true) br++;
         }
-        if (br == 4) return true;
+        if (br == 1) return true;
         else return false;
     }
 
@@ -520,12 +528,21 @@ public class PocetnaController {
             for (int i = 0; i < matrixDimension; i++)
                 for (int j = 0; j < matrixDimension; j++) {
                     Integer trenutnoPolje = i * matrixDimension + j + 1;
-                    if (Integer.parseInt(putanja.get(brojRupe))== trenutnoPolje) {
+                    if (Integer.parseInt(putanja.get(brojRupe)) == trenutnoPolje) {
                         fieldMatrix[i][j].setStyle("-fx-background-color: BLACK");
-                        poljaSaRupama.add(trenutnoPolje.toString());
-                        brojRupa--;
-                        i=10;
-                        j=10;
+                        if(poljaSaRupama.contains(trenutnoPolje.toString()))
+                        {
+                            brojRupa--;
+                            i=10;
+                            j=10;
+                        }
+                        else
+                        {
+                            poljaSaRupama.add(trenutnoPolje.toString());
+                            brojRupa--;
+                            i = 10;
+                            j = 10;
+                        }
                     }
                 }
         }
@@ -545,15 +562,36 @@ public class PocetnaController {
         }
         return 0;
     }
-    public void setFifguraList(Figura figura)
-    {
-        for(int i=0;i<ListaFigura.getItems().size();i++) {
-            if (ListaFigura.getItems().get(i).getText() == figura.getIme()){
+
+    public void setFifguraList(Figura figura) {
+        for (int i = 0; i < ListaFigura.getItems().size(); i++) {
+            if (ListaFigura.getItems().get(i).getText() == figura.getIme()) {
                 if (figura.isPropala())
                     ListaFigura.getItems().get(i).setStyle("-fx-background-color: RED");
                 else if (figura.isZavrsilaIgru())
                     ListaFigura.getItems().get(i).setStyle("-fx-background-color: GREEN");
+            }
         }
+    }
+    public void kretanjeFigura() throws IOException {
+        Label figura = ListaFigura.getSelectionModel().getSelectedItem();
+        Figura figuraZaPrikaz = nadjiFiguru(figura.toString());
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("KretanjeFigura.fxml"));
+        KretanjeFigura controller = new KretanjeFigura(figuraZaPrikaz);
+        loader.setController(controller);
+        Parent root = loader.load();
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+    public Figura nadjiFiguru(String imeFigure)
+    {
+        for (Igrac igrac: listaIgraca) {
+            for (Figura temp : igrac.getListaFigura()) {
+                if(imeFigure.contains(temp.getIme()))
+                    return temp;
+            }
         }
+        return null;
     }
 }
