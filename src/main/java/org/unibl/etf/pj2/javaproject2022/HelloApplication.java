@@ -12,7 +12,6 @@ public class HelloApplication extends Application {
     static PodesavanjeIgreController gameControl;
     static PocetnaController FigureControl;
 
-    private static final String MAIN_FXML = "org.unibl.etf.pj2.javaproject2022.Pocetna.fxml";
     @Override
     public void start(Stage stage) throws IOException, NevalidanBrojIgracaException, NevalidnaVelicinaMatriceException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Pocetna.fxml"));

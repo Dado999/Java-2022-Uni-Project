@@ -31,6 +31,10 @@ public class KretanjeFigura {
         GridPane gridPane = createGridPane(matrixDimension, fieldMatrix);
         gridPane.setAlignment(Pos.CENTER);
         gridPane.setStyle("-fx-background-color: BLACK");
+        gridPane.setMaxWidth(400);
+        gridPane.setMaxHeight(400);
+        gridPane.setHgap(2);
+        gridPane.setVgap(2);
         borderPane.setCenter(gridPane);
         postaviPutanju();
     }
@@ -44,7 +48,7 @@ public class KretanjeFigura {
             {
                 Integer trenutnoPolje = i*matrixDimension+j+1;
                 if(odabranaFigura.getPredjenaPutanja().contains(trenutnoPolje.toString()))
-                    fieldMatrix[i][j].setStyle("-fx-background-color: RED");
+                    fieldMatrix[i][j].setStyle("-fx-background-color: " + odabranaFigura.bojaFigure());
             }
     }
 }

@@ -103,4 +103,21 @@ public abstract class Figura {
         else if(isLetecaFigura()) return "Lebdeca";
         else return "Obicna";
     }
+
+    public String bojaFigure() {
+        String boja = this.getBoja().toString();
+        if (boja.equals("0x0000ffff")) return "BLUE";
+        else if (boja.equals("0x008000ff")) return "GREEN";
+        else if (boja.equals("0xff0000ff")) return "RED";
+        else return "YELLOW";
+    }
+    @Override
+    public String toString()
+    {
+        String finalPutanja = "";
+        for (String temp: this.predjenaPutanja) {
+            finalPutanja+=temp + ", ";
+        }
+        return finalPutanja;
+    }
 }
