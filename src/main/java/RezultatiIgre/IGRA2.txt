@@ -1,0 +1,44 @@
+=================================================
+Igrac1
+Figura 1, RED, Obicna
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 2, RED, Obicna
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 3, RED, Superbrza
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 4, RED, Obicna
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+=================================================
+Igrac2
+Figura 5, GREEN, Obicna
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 6, GREEN, Obicna
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 7, GREEN, Obicna
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 8, GREEN, Lebdeca
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.unibl.etf.pj2.javaproject2022.PregledIgre">
+   <right>
+      <ListView fx:id="listaIgara" maxHeight="500.0" maxWidth="200.0" minHeight="400.0" minWidth="199.0" onMouseClicked="#ispisTXTfajla" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" right="10.0" top="11.0" />
+         </BorderPane.margin></ListView>
+   </right>
+   <center>
+      <TextArea fx:id="textFajIIgre" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin></TextArea>
+   </center>
+</BorderPane>

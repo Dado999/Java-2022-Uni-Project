@@ -422,10 +422,10 @@ public class PocetnaController {
                     {
                         int i = Integer.parseInt(putanja.get(randomPolje))/matrixDimension;
                         int j = Integer.parseInt(putanja.get(randomPolje))%matrixDimension-1;
-                        fieldMatrix[i][j].setBackground(slikaDijamanta);
-                        Integer trenutnoPolje = i*matrixDimension + j + 1;
+                        Integer trenutnoPolje = i * matrixDimension + j + 1;
                         if(!poljaSaDijamantima.contains(trenutnoPolje.toString()) && !poljaSaRupama.contains(trenutnoPolje.toString())) {
                             poljaSaDijamantima.add(trenutnoPolje.toString());
+                            fieldMatrix[i][j].setBackground(slikaDijamanta);
                         }
                         brojDijamanata--;
                     }
