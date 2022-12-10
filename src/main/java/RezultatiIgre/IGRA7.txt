@@ -1,0 +1,44 @@
+=================================================
+Igrac1
+Figura 1, RED, Superbrza
+Putanja:
+4, 12, 20, 28, 
+Nije zavrsila igru!
+
+Figura 2, RED, Superbrza
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 31, 23, 17, 18, 26, 32, 24, 25, 
+Uspjesno zavrsila igru!
+
+Figura 3, RED, Superbrza
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 
+Nije zavrsila igru!
+
+Figura 4, RED, Superbrza
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 
+Nije zavrsila igru!
+
+=================================================
+Igrac2
+Figura 5, GREEN, Superbrza
+Putanja:
+4, 12, 20, 28, 34, 40, 46, 38, 30, 22, 16, 10, 11, 19, 27, 33, 39, 
+Nije zavrsila igru!
+
+Figura 6, GREEN, Superbrza
+Putanja:
+4, 12, 20, 28, 
+Nije zavrsila igru!
+
+Figura 7, GREEN, Superbrza
+Putanja:
+4, 12, 20, 28, 
+Nije zavrsila igru!
+
+Figura 8, GREEN, Superbrza
+Putanja:
+4, 12, 20, 28, 
+Nije zavrsila igru!
+

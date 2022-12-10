@@ -4,7 +4,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
-import javafx.scene.input.MouseEvent;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -20,20 +19,20 @@ public class PregledIgre {
     @FXML
     private TextArea textFajIIgre;
 
-    private File folderSaIgrama = new File("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\java\\RezultatiIgre");
+    private final File folderSaIgrama = new File("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\java\\RezultatiIgre");
 
     @FXML
     public void initialize()
     {
-        for (File temp: folderSaIgrama.listFiles()) {
+        for (File temp: Objects.requireNonNull(folderSaIgrama.listFiles())) {
             listaIgara.getItems().add(new Label(temp.getName()));
         }
     }
     @FXML
-    void ispisTXTfajla(MouseEvent event) throws IOException {
+    void ispisTXTfajla() throws IOException {
         Label igra = listaIgara.getSelectionModel().getSelectedItem();
         String currentLine;
-        for (File temp: folderSaIgrama.listFiles()) {
+        for (File temp: Objects.requireNonNull(folderSaIgrama.listFiles())) {
             if(Objects.equals(temp.getName(),igra.getText()))
             {
                 BufferedReader reader = new BufferedReader(new FileReader(temp.getAbsolutePath()));
