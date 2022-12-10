@@ -102,7 +102,7 @@ public class PocetnaController {
         postaviKarte();
         postaviIgrace();
         inicijalizacijaFigura();
-        brojOdigranihIgara.setText(String.valueOf(folderSaIgrama.listFiles().length));
+        brojOdigranihIgara.setText(String.valueOf(Objects.requireNonNull(folderSaIgrama.listFiles()).length));
     }
 
     public static GridPane createGridPane(int matrixDimension, StackPane[][] fieldMatrix) {
@@ -613,14 +613,14 @@ public class PocetnaController {
     public void txtFajlIgre() throws IOException {
         int br = 1;
         if(folderSaIgrama.listFiles()!=null) br= Objects.requireNonNull(folderSaIgrama.listFiles()).length + 1;
-        String putanjaFajlaIgrice = folderSaIgrama.toString() + "\\IGRA" + br + ".txt";
+        String putanjaFajlaIgrice = folderSaIgrama + "\\IGRA" + br + ".txt";
         Files.createFile(Paths.get(putanjaFajlaIgrice));
     }
     public void upisUFajl() throws IOException {
         int br = 1;
         int duzinaPutanje = getPutanju().size();
         if (folderSaIgrama.listFiles() != null) br = Objects.requireNonNull(folderSaIgrama.listFiles()).length;
-        String putanjaFajlaIgrice = folderSaIgrama.toString() + "\\IGRA" + br + ".txt";
+        String putanjaFajlaIgrice = folderSaIgrama + "\\IGRA" + br + ".txt";
         FileWriter writer = new FileWriter(putanjaFajlaIgrice);
         for (Igrac igrac : listaIgraca) {
         writer.write("=================================================\n" + igrac.getImeIgraca() + "\n");
