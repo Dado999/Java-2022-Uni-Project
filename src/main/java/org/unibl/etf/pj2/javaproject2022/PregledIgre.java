@@ -19,7 +19,7 @@ public class PregledIgre {
     @FXML
     private TextArea textFajIIgre;
 
-    private final File folderSaIgrama = new File("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\java\\RezultatiIgre");
+    private final File folderSaIgrama = new File("src/main/java/RezultatiIgre");
 
     @FXML
     public void initialize()

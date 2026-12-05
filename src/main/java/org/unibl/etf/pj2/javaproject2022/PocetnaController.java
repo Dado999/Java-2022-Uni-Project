@@ -35,6 +35,9 @@ import java.util.concurrent.locks.ReentrantLock;
 import static java.lang.Thread.sleep;
 
 public class PocetnaController {
+    private static String karta(String ime) {
+        return new File("src/main/resources/karte/" + ime).toURI().toString();
+    }
 
     @FXML
     private ListView<Label> ListaFigura;
@@ -86,11 +89,11 @@ public class PocetnaController {
     private int tajmerIgreMinute;
     private ArrayList<Igrac> listaIgraca = new ArrayList<>();
     private ArrayList<String> poljaSaDijamantima = new ArrayList<>();
-    private final File folderSaIgrama = new File("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\java\\RezultatiIgre");
+    private final File folderSaIgrama = new File("src/main/java/RezultatiIgre");
     private ArrayList<String> poljaSaRupama = new ArrayList<>();
 
-    private final Background slikaDijamanta = new Background(new BackgroundImage((new Image("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\dijamant.png")),null,null,BackgroundPosition.CENTER,new BackgroundSize(10,10,false,false,true,true)));
-    private final Background slikaRupe = new Background(new BackgroundImage((new Image("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\rupa.png")),null,null,BackgroundPosition.CENTER,new BackgroundSize(10,10,false,false,true,true)));
+    private final Background slikaDijamanta = new Background(new BackgroundImage((new Image(karta("dijamant.png"))),null,null,BackgroundPosition.CENTER,new BackgroundSize(10,10,false,false,true,true)));
+    private final Background slikaRupe = new Background(new BackgroundImage((new Image(karta("rupa.png"))),null,null,BackgroundPosition.CENTER,new BackgroundSize(10,10,false,false,true,true)));
     private Lock lock = new ReentrantLock();
     @FXML
     public void initialize() throws IOException {
@@ -164,58 +167,58 @@ public class PocetnaController {
     }
 
     public void postaviKarte() {
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\2.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\3.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\4.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\5.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\6.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\joker.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\1joker.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d6.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d16.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d26.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d36.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d46.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d4.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d14.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d24.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d34.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\d44.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h2.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h12.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h22.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h32.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h42.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h3.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h13.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h23.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h33.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h43.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h5.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h15.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h25.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h35.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\h45.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c12.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c22.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c32.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c42.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c13.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c23.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c33.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c43.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c14.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c24.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c34.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c44.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c15.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c25.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c35.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c45.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c16.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c26.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c36.png");
-        karteZaIgranje.add("C:\\Users\\damir\\OneDrive\\Desktop\\JavaProject2022\\src\\main\\resources\\karte\\c46.png");
+        karteZaIgranje.add(karta("2.png"));
+        karteZaIgranje.add(karta("3.png"));
+        karteZaIgranje.add(karta("4.png"));
+        karteZaIgranje.add(karta("5.png"));
+        karteZaIgranje.add(karta("6.png"));
+        karteZaIgranje.add(karta("joker.png"));
+        karteZaIgranje.add(karta("1joker.png"));
+        karteZaIgranje.add(karta("d6.png"));
+        karteZaIgranje.add(karta("d16.png"));
+        karteZaIgranje.add(karta("d26.png"));
+        karteZaIgranje.add(karta("d36.png"));
+        karteZaIgranje.add(karta("d46.png"));
+        karteZaIgranje.add(karta("d4.png"));
+        karteZaIgranje.add(karta("d14.png"));
+        karteZaIgranje.add(karta("d24.png"));
+        karteZaIgranje.add(karta("d34.png"));
+        karteZaIgranje.add(karta("d44.png"));
+        karteZaIgranje.add(karta("h2.png"));
+        karteZaIgranje.add(karta("h12.png"));
+        karteZaIgranje.add(karta("h22.png"));
+        karteZaIgranje.add(karta("h32.png"));
+        karteZaIgranje.add(karta("h42.png"));
+        karteZaIgranje.add(karta("h3.png"));
+        karteZaIgranje.add(karta("h13.png"));
+        karteZaIgranje.add(karta("h23.png"));
+        karteZaIgranje.add(karta("h33.png"));
+        karteZaIgranje.add(karta("h43.png"));
+        karteZaIgranje.add(karta("h5.png"));
+        karteZaIgranje.add(karta("h15.png"));
+        karteZaIgranje.add(karta("h25.png"));
+        karteZaIgranje.add(karta("h35.png"));
+        karteZaIgranje.add(karta("h45.png"));
+        karteZaIgranje.add(karta("c12.png"));
+        karteZaIgranje.add(karta("c22.png"));
+        karteZaIgranje.add(karta("c32.png"));
+        karteZaIgranje.add(karta("c42.png"));
+        karteZaIgranje.add(karta("c13.png"));
+        karteZaIgranje.add(karta("c23.png"));
+        karteZaIgranje.add(karta("c33.png"));
+        karteZaIgranje.add(karta("c43.png"));
+        karteZaIgranje.add(karta("c14.png"));
+        karteZaIgranje.add(karta("c24.png"));
+        karteZaIgranje.add(karta("c34.png"));
+        karteZaIgranje.add(karta("c44.png"));
+        karteZaIgranje.add(karta("c15.png"));
+        karteZaIgranje.add(karta("c25.png"));
+        karteZaIgranje.add(karta("c35.png"));
+        karteZaIgranje.add(karta("c45.png"));
+        karteZaIgranje.add(karta("c16.png"));
+        karteZaIgranje.add(karta("c26.png"));
+        karteZaIgranje.add(karta("c36.png"));
+        karteZaIgranje.add(karta("c46.png"));
     }
 
     public String randomKarta() {
@@ -467,7 +470,7 @@ public class PocetnaController {
     }
 
     public ArrayList<String> getPutanju() throws IOException {
-        String filePath = "src\\main\\resources\\org\\unibl\\etf\\pj2\\javaproject2022\\Podesavanja.txt";
+        String filePath = "src/main/resources/org/unibl/etf/pj2/javaproject2022/Podesavanja.txt";
         BufferedReader br = new BufferedReader(new FileReader(filePath));
         String line;
         String helper = "Putanja" + matrixDimension.toString();
@@ -570,7 +573,7 @@ public class PocetnaController {
     }
 
     public Integer getBrojRupa() throws IOException {
-        String filePath = "src\\main\\resources\\org\\unibl\\etf\\pj2\\javaproject2022\\Podesavanja.txt";
+        String filePath = "src/main/resources/org/unibl/etf/pj2/javaproject2022/Podesavanja.txt";
         BufferedReader br = new BufferedReader(new FileReader(filePath));
         String line;
         String helper = "n=";
@@ -617,14 +620,14 @@ public class PocetnaController {
     public void txtFajlIgre() throws IOException {
         int br = 1;
         if(folderSaIgrama.listFiles()!=null) br= Objects.requireNonNull(folderSaIgrama.listFiles()).length + 1;
-        String putanjaFajlaIgrice = folderSaIgrama + "\\IGRA" + br + ".txt";
+        String putanjaFajlaIgrice = folderSaIgrama + "/IGRA" + br + ".txt";
         Files.createFile(Paths.get(putanjaFajlaIgrice));
     }
     public void upisUFajl() throws IOException {
         int br = 1;
         int duzinaPutanje = getPutanju().size();
         if (folderSaIgrama.listFiles() != null) br = Objects.requireNonNull(folderSaIgrama.listFiles()).length;
-        String putanjaFajlaIgrice = folderSaIgrama + "\\IGRA" + br + ".txt";
+        String putanjaFajlaIgrice = folderSaIgrama + "/IGRA" + br + ".txt";
         FileWriter writer = new FileWriter(putanjaFajlaIgrice);
         for (Igrac igrac : listaIgraca) {
         writer.write("=================================================\n" + igrac.getImeIgraca() + "\n");
